@@ -425,7 +425,7 @@ export function JudgeTestPanel({
         {/* 5. Open Floating LangMind Copilot Right Here */}
         <button
           type="button"
-          onClick={openGlobalLangMindDock}
+          onClick={() => openGlobalLangMindDock()}
           className="group flex flex-col justify-between rounded-xl border border-[#3d395a] bg-[#1c1b2b] p-4 text-left transition-all hover:border-[#9b5de5] hover:bg-[#251f3d] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b5de5]"
         >
           <div className="flex items-start gap-3">
@@ -438,8 +438,8 @@ export function JudgeTestPanel({
               </div>
               <p className="mt-1 text-xs text-[#b4adc8] leading-relaxed">
                 {t(
-                  "เปิดลิ้นชัก LangMind สดทันที เพื่อทดสอบ Socratic Guard, ป้องกัน Injection และแนบภาพ/ไฟล์",
-                  "Open the side drawer right now to test Socratic Guard, Anti-Injection & file/image OCR."
+                  "เปิดหน้าต่างผู้ช่วย LangMind ข้างจอทันที เพื่อทดสอบ Socratic Guard, ป้องกัน Injection และแนบภาพ/ไฟล์",
+                  "Open the floating LangMind helper right now to test Socratic Guard, Anti-Injection & file/image OCR."
                 )}
               </p>
             </div>

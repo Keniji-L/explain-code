@@ -371,7 +371,7 @@ export function JudgeQuickTestDock() {
                 <span className="flex items-center gap-2 min-w-0">
                   <Icon name="sparkles" size={15} className="text-[#f6c945] shrink-0" />
                   <span className="truncate">
-                    {t("เปิดลิ้นชัก LangMind สดบนหน้านี้", "Open Floating LangMind Here")}
+                    {t("เปิดหน้าต่างผู้ช่วย LangMind บนหน้านี้", "Open Floating LangMind Here")}
                   </span>
                 </span>
                 <span className="text-[#ffe27a] shrink-0">⚡</span>

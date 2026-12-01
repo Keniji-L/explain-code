@@ -451,9 +451,23 @@ export async function POST(req: NextRequest) {
         cleanedGreeting
       );
 
+    const hasStudentInspectionScores = Boolean(
+      clientCellScores && Object.keys(clientCellScores).length > 0
+    );
+    const isIndividualTeacherInspect =
+      !isSimpleGreeting &&
+      role === "teacher" &&
+      hasStudentInspectionScores &&
+      !lower.includes("ทั้งห้อง") &&
+      (lower.includes("รายคน") ||
+        lower.includes("คนนี้") ||
+        lower.includes("เฉพาะจุด") ||
+        lower.includes("นักเรียน"));
+
     const wantsClassroom =
       !isSimpleGreeting &&
       role === "teacher" &&
+      !isIndividualTeacherInspect &&
       (lower.includes("ห้อง") ||
         lower.includes("classroom") ||
         lower.includes("radar") ||
@@ -613,8 +627,11 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Execute Student Profile Tool
-    if (role === "student" && (wantsProfile || wantsDungeon)) {
+    // Execute Student Profile Tool (for students or teacher inspecting an individual student)
+    if (
+      (role === "student" && (wantsProfile || wantsDungeon)) ||
+      isIndividualTeacherInspect
+    ) {
       const started = Date.now();
       const profile = await runStudentProfileTool({
         studentId,

@@ -14,6 +14,11 @@ import { copyTextToClipboard } from "../lib/clipboard";
 import { Icon } from "./Icons";
 import { BlockModelGrid } from "./BlockModelGrid";
 import { useUiLanguage } from "./LanguageProvider";
+import {
+  useLangMindDockState,
+  useRegisterLangMindContext,
+} from "./LangMindContext";
+import { openGlobalLangMindDock } from "../lib/judge-demo";
 
 export interface TeacherDashboardProps {
   teacherUsername: string;
@@ -87,6 +92,30 @@ export function TeacherDashboard({
   }, []);
   const [inspectingStudent, setInspectingStudent] = useState<StudentRecord | null>(
     null
+  );
+  const { isDockOpen } = useLangMindDockState();
+
+  const inspectedWeakestCell = inspectingStudent
+    ? [...BLOCK_MODEL_CELLS].sort(
+        (a, b) =>
+          (inspectingStudent.cellScores[a.id] ?? 0) -
+          (inspectingStudent.cellScores[b.id] ?? 0)
+      )[0]?.id
+    : undefined;
+
+  useRegisterLangMindContext(
+    "arena",
+    inspectingStudent
+      ? {
+          pageKind: "teacher",
+          pageTitle: `โปรไฟล์รายคน: ${inspectingStudent.nickname}`,
+          displayName: inspectingStudent.nickname,
+          studentId: inspectingStudent.id,
+          roomCode: inspectingStudent.roomCode,
+          cellScores: inspectingStudent.cellScores,
+          weakestCell: inspectedWeakestCell,
+        }
+      : null
   );
 
   const currentRoom =
@@ -913,7 +942,9 @@ export function TeacherDashboard({
 
             return (
               <div
-                className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 sm:p-6 no-print"
+                className={`fixed inset-0 z-[62] flex items-center justify-center bg-black/80 p-3 sm:p-6 no-print transition-[padding] duration-200 ${
+                  isDockOpen ? "lg:pr-[448px]" : ""
+                }`}
                 onClick={() => setInspectingStudent(null)}
                 role="dialog"
                 aria-modal="true"
@@ -923,6 +954,7 @@ export function TeacherDashboard({
                 )}
               >
                 <div
+                  data-student-modal-card="true"
                   className="w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[#eef3f1] border-2 border-[#0f766e] p-4 sm:p-6 flex flex-col gap-4 shadow-2xl"
                   onClick={(e) => e.stopPropagation()}
                 >
@@ -969,6 +1001,42 @@ export function TeacherDashboard({
                       {t("ช่อง", "Cell")} {stuWeak.id} ({stuWeak.shortTitle}{" "}
                       {inspectingStudent.cellScores[stuWeak.id]}%)
                     </div>
+                  </div>
+
+                  {/* ปุ่มวิเคราะห์รายคน + เสกด่านซ่อมเสริมด้วย LangMind */}
+                  <div className="rounded-xl border border-[#9b5de5]/40 bg-[#18122b] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-[#f4efe6]">
+                    <div className="min-w-0">
+                      <div className="text-[12px] font-extrabold text-[#ffe27a]">
+                        {t(
+                          `ซ่อมเสริมเฉพาะจุดให้ ${inspectingStudent.nickname} (โฟกัสช่อง ${stuWeak.id})`,
+                          `Targeted Remediation for ${inspectingStudent.nickname} (Focus ${stuWeak.id})`
+                        )}
+                      </div>
+                      <div className="text-[11px] text-[#c4bdd6]">
+                        {t(
+                          "ให้ LangMind อ่านคะแนน 12 ช่องของคนนี้ แล้วสร้างด่านฝึก RPG + ลิงก์ส่งเข้า LINE ห้องเรียนทันที",
+                          "Let LangMind inspect this student's 12-cell scores and mint a targeted RPG dungeon + share link."
+                        )}
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openGlobalLangMindDock({
+                          prompt: `ช่วยวิเคราะห์จุดอ่อน Block Model 12 มิติรายคนของนักเรียน "${inspectingStudent.nickname}" (จุดอ่อนที่สุดคือ ${stuWeak.id} · ${inspectingStudent.cellScores[stuWeak.id]}%) และเสกด่านซ่อมเสริมเฉพาะจุดให้คนนี้พร้อมลิงก์เข้าเล่นหน่อย`,
+                          autoSend: true,
+                        })
+                      }
+                      className="px-3.5 py-2 rounded-xl bg-[#9b5de5] hover:bg-[#a855f7] text-white text-[12px] font-extrabold flex items-center gap-1.5 shadow-md transition cursor-pointer shrink-0"
+                    >
+                      <Icon name="sparkles" size={14} className="text-[#ffe27a]" />
+                      <span>
+                        {t(
+                          "ให้ LangMind วิเคราะห์ & เสกด่านซ่อมให้คนนี้",
+                          "Ask LangMind to Analyze & Mint Remedial Dungeon"
+                        )}
+                      </span>
+                    </button>
                   </div>
 
                   <BlockModelGrid

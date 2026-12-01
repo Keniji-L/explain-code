@@ -23,6 +23,11 @@ export interface LangMindAgentPanelProps {
   defaultExpanded?: boolean;
   compact?: boolean;
   onCloseDrawer?: () => void;
+  externalPromptRequest?: {
+    id: number;
+    text: string;
+    autoSend?: boolean;
+  } | null;
 }
 
 interface ChatAttachmentState extends LangMindAttachmentPayload {
@@ -168,6 +173,7 @@ export function LangMindAgentPanel({
   defaultExpanded = true,
   compact = false,
   onCloseDrawer,
+  externalPromptRequest,
 }: LangMindAgentPanelProps) {
   const { uiLang, t } = useUiLanguage();
   const [expanded, setExpanded] = useState<boolean>(compact ? true : defaultExpanded);
@@ -188,6 +194,9 @@ export function LangMindAgentPanel({
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const tabSessionRef = useRef<string>("");
+  const contextRef = useRef<LangMindScreenContext | undefined>(context);
+  contextRef.current = context;
+  const lastHandledPromptIdRef = useRef<number>(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -401,14 +410,15 @@ export function LangMindAgentPanel({
         tabSessionRef.current = `code-cool-${role}-${rand}`;
       }
 
+      const latestContext = contextRef.current;
       const effectiveContext = shareScreenContext
-        ? context || {}
+        ? latestContext || {}
         : {
-            studentId: context?.studentId,
-            displayName: context?.displayName,
-            roomCode: context?.roomCode,
-            cellScores: context?.cellScores,
-            weakestCell: context?.weakestCell,
+            studentId: latestContext?.studentId,
+            displayName: latestContext?.displayName,
+            roomCode: latestContext?.roomCode,
+            cellScores: latestContext?.cellScores,
+            weakestCell: latestContext?.weakestCell,
           };
 
       const res = await fetch("/api/langmind/chat", {
@@ -463,6 +473,26 @@ export function LangMindAgentPanel({
       setIsSending(false);
     }
   };
+
+  const sendPromptRef = useRef(sendPrompt);
+  sendPromptRef.current = sendPrompt;
+
+  useEffect(() => {
+    if (!externalPromptRequest || !externalPromptRequest.text) return;
+    if (externalPromptRequest.id === lastHandledPromptIdRef.current) return;
+    lastHandledPromptIdRef.current = externalPromptRequest.id;
+    setExpanded(true);
+    setActiveTab("chat");
+
+    if (externalPromptRequest.autoSend) {
+      const timer = window.setTimeout(() => {
+        void sendPromptRef.current(externalPromptRequest.text);
+      }, 90);
+      return () => window.clearTimeout(timer);
+    } else {
+      setInput(externalPromptRequest.text);
+    }
+  }, [externalPromptRequest]);
 
   const handleCopyOpenApiUrl = async () => {
     const url =

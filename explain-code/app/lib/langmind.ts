@@ -542,9 +542,12 @@ export async function runClassroomRadarTool(input: {
         Math.max(1, samplePool.length);
       computed[id] = Math.round(avg);
     }
-    // Highlight E2/E3 as actionable instructional gaps in demo classrooms if uniform
-    if ((computed.E2 ?? 100) > 65) computed.E2 = 48;
-    if ((computed.E3 ?? 100) > 68) computed.E3 = 56;
+    // Highlight E2/E3 as actionable instructional gaps in demo classrooms only if all cells are uniformly high
+    const minAvg = Math.min(...ALL_CELL_IDS.map((id) => computed[id] ?? 100));
+    if (minAvg > 65) {
+      if ((computed.E2 ?? 100) > 65) computed.E2 = 48;
+      if ((computed.E3 ?? 100) > 68) computed.E3 = 56;
+    }
     cellAverages = normalizeCellScoresMap(computed);
   }
 

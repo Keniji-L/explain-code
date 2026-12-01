@@ -94,9 +94,19 @@ export function resolveJudgeRedirectPath(
   return raw;
 }
 
-export function openGlobalLangMindDock(): void {
+export interface OpenLangMindDockDetail {
+  prompt?: string;
+  autoSend?: boolean;
+}
+
+export function openGlobalLangMindDock(detail?: OpenLangMindDockDetail): void {
   if (typeof window === "undefined") return;
-  window.dispatchEvent(new CustomEvent(OPEN_LANGMIND_DOCK_EVENT));
+  window.dispatchEvent(new CustomEvent(OPEN_LANGMIND_DOCK_EVENT, { detail }));
+}
+
+export function closeGlobalLangMindDock(): void {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(new CustomEvent(CLOSE_LANGMIND_DOCK_EVENT));
 }
 
 export interface JudgeSignInResult {

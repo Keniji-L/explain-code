@@ -52,11 +52,15 @@ interface LangMindContextValue {
     scope: LangMindContextScope,
     ctx: LangMindScreenContext | null
   ) => void;
+  isDockOpen: boolean;
+  setDockOpen: (open: boolean) => void;
 }
 
 const LangMindScreenReactContext = createContext<LangMindContextValue>({
   activeContext: {},
   setScopeContext: () => {},
+  isDockOpen: false,
+  setDockOpen: () => {},
 });
 
 export function LangMindContextProvider({
@@ -65,6 +69,7 @@ export function LangMindContextProvider({
   children: React.ReactNode;
 }) {
   const [scopes, setScopes] = useState<ScopeMap>({});
+  const [isDockOpen, setIsDockOpen] = useState<boolean>(false);
 
   const setScopeContext = useCallback(
     (scope: LangMindContextScope, ctx: LangMindScreenContext | null) => {
@@ -81,6 +86,10 @@ export function LangMindContextProvider({
     []
   );
 
+  const setDockOpen = useCallback((open: boolean) => {
+    setIsDockOpen(open);
+  }, []);
+
   const activeContext = useMemo<LangMindScreenContext>(() => {
     const merged: LangMindScreenContext = {
       ...(scopes.page || {}),
@@ -91,8 +100,8 @@ export function LangMindContextProvider({
   }, [scopes]);
 
   const value = useMemo(
-    () => ({ activeContext, setScopeContext }),
-    [activeContext, setScopeContext]
+    () => ({ activeContext, setScopeContext, isDockOpen, setDockOpen }),
+    [activeContext, setScopeContext, isDockOpen, setDockOpen]
   );
 
   return (
@@ -104,6 +113,11 @@ export function LangMindContextProvider({
 
 export function useActiveLangMindContext(): LangMindScreenContext {
   return useContext(LangMindScreenReactContext).activeContext;
+}
+
+export function useLangMindDockState() {
+  const { isDockOpen, setDockOpen } = useContext(LangMindScreenReactContext);
+  return { isDockOpen, setDockOpen };
 }
 
 /**

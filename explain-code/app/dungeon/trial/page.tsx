@@ -176,7 +176,7 @@ export default function DungeonTrialPage() {
           </span>
           <button
             type="button"
-            onClick={openGlobalLangMindDock}
+            onClick={() => openGlobalLangMindDock()}
             className="inline-flex items-center gap-1.5 rounded-lg border border-[#9b5de5]/70 bg-[#25193b] px-2.5 py-1 text-[11px] font-extrabold text-[#e9d5ff] hover:border-[#f6c945] hover:text-[#ffe27a] transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f6c945]"
           >
             <Icon name="sparkles" size={13} className="text-[#f6c945] shrink-0" />

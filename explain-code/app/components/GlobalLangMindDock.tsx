@@ -8,12 +8,14 @@ import { LangMindAgentPanel } from "./LangMindAgentPanel";
 import {
   LangMindScreenContext,
   useActiveLangMindContext,
+  useLangMindDockState,
 } from "./LangMindContext";
 import { ClientAuthSession, getClientSession } from "./SiteHeader";
 import {
   CLOSE_JUDGE_DOCK_EVENT,
   CLOSE_LANGMIND_DOCK_EVENT,
   OPEN_LANGMIND_DOCK_EVENT,
+  type OpenLangMindDockDetail,
 } from "../lib/judge-demo";
 import type { LangMindRole } from "../lib/langmind";
 
@@ -45,11 +47,22 @@ export function GlobalLangMindDock() {
   const searchParams = useSearchParams();
   const { uiLang, t } = useUiLanguage();
   const screenCtx = useActiveLangMindContext();
+  const { setDockOpen } = useLangMindDockState();
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [hasOpened, setHasOpened] = useState<boolean>(false);
   const [highlightTrigger, setHighlightTrigger] = useState<boolean>(false);
   const [session, setSession] = useState<ClientAuthSession | null>(null);
+  const [externalPromptRequest, setExternalPromptRequest] = useState<{
+    id: number;
+    text: string;
+    autoSend?: boolean;
+  } | null>(null);
   const handledAutoOpenRef = useRef<string>("");
+
+  useEffect(() => {
+    setDockOpen(isOpen);
+    return () => setDockOpen(false);
+  }, [isOpen, setDockOpen]);
 
   useEffect(() => {
     const syncAuth = () => setSession(getClientSession());
@@ -62,11 +75,19 @@ export function GlobalLangMindDock() {
 
   // Allow Judge Quick-Test controls or in-page triggers to open/close the live floating dock directly
   useEffect(() => {
-    const handleOpenEvent = () => {
+    const handleOpenEvent = (ev: Event) => {
       setHasOpened(true);
       setIsOpen(true);
       setHighlightTrigger(false);
       window.dispatchEvent(new CustomEvent(CLOSE_JUDGE_DOCK_EVENT));
+      const detail = (ev as CustomEvent<OpenLangMindDockDetail | undefined>)?.detail;
+      if (detail?.prompt && detail.prompt.trim()) {
+        setExternalPromptRequest({
+          id: Date.now() + Math.floor(Math.random() * 1000),
+          text: detail.prompt.trim(),
+          autoSend: Boolean(detail.autoSend),
+        });
+      }
     };
     const handleCloseEvent = () => {
       setIsOpen(false);
@@ -208,6 +229,7 @@ export function GlobalLangMindDock() {
             context={mergedContext}
             compact
             onCloseDrawer={() => setIsOpen(false)}
+            externalPromptRequest={externalPromptRequest}
           />
         </aside>
       )}

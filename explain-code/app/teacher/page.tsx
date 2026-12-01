@@ -400,11 +400,40 @@ export default function TeacherLMSDashboardPage() {
       );
       if (!res.ok) return;
       const data = await res.json();
+      const isDemoTeacherAccount =
+        session.username === "ครูตัวอย่าง" || session.username === "ครูสมชาย";
       if (Array.isArray(data.classrooms) && data.classrooms.length > 0) {
-        setClassrooms(data.classrooms);
+        if (isDemoTeacherAccount) {
+          const seenCodes = new Set(
+            data.classrooms.map((c: ClassroomRecord) => c.roomCode)
+          );
+          const seededMissing = INITIAL_CLASSROOMS.filter(
+            (c) => !seenCodes.has(c.roomCode)
+          );
+          // Keep VIBE26 first when present so demo archetypes appear right away
+          const combined = [...seededMissing, ...data.classrooms];
+          combined.sort((a, b) =>
+            a.roomCode === "VIBE26" ? -1 : b.roomCode === "VIBE26" ? 1 : 0
+          );
+          setClassrooms(combined);
+        } else {
+          setClassrooms(data.classrooms);
+        }
       }
       if (Array.isArray(data.students) && data.students.length > 0) {
-        setClassroomStudents(data.students);
+        if (isDemoTeacherAccount) {
+          const seenNicknames = new Set(
+            data.students.map(
+              (s: StudentRecord) => `${s.roomCode}::${s.nickname}`
+            )
+          );
+          const seededMissingStudents = INITIAL_STUDENTS.filter(
+            (s) => !seenNicknames.has(`${s.roomCode}::${s.nickname}`)
+          );
+          setClassroomStudents([...seededMissingStudents, ...data.students]);
+        } else {
+          setClassroomStudents(data.students);
+        }
       }
       if (Array.isArray(data.cellAverages)) {
         setClassroomCellAverages(data.cellAverages);

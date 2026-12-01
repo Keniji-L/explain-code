@@ -9,7 +9,8 @@ import { PixelSpriteView } from "./PixelSpriteView";
 import { dungeonSound } from "../../lib/dungeon/sound";
 import { useUiLanguage } from "../LanguageProvider";
 import { Icon } from "../Icons";
-import { useRegisterLangMindContext } from "../LangMindContext";
+import { useRegisterLangMindContext, useLangMindDockState } from "../LangMindContext";
+import { openGlobalLangMindDock, closeGlobalLangMindDock } from "../../lib/judge-demo";
 import type { BlockCellId } from "../../lib/curriculum";
 
 export interface BattlePhaseResult {
@@ -176,6 +177,7 @@ export function BattleOverlay({
 }: BattleOverlayProps) {
   const { uiLang, t } = useUiLanguage();
   const isEn = uiLang === "en";
+  const { isDockOpen } = useLangMindDockState();
 
   const heroDef = useMemo(() => getAvatar(avatarKey), [avatarKey]);
   const heroStats = heroDef.stats;
@@ -835,10 +837,15 @@ export function BattleOverlay({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-[65] flex items-center justify-center p-2.5 sm:p-4 bg-black/85 backdrop-blur-xs select-none overflow-y-auto"
+      className={`fixed inset-0 z-[65] flex items-center justify-center p-2.5 sm:p-4 bg-black/85 backdrop-blur-xs select-none overflow-y-auto transition-[padding] duration-200 ${
+        isDockOpen ? "lg:pr-[448px]" : ""
+      }`}
     >
-      <div className="retro-panel rounded-2xl max-w-2xl w-full p-3 sm:p-6 flex flex-col gap-3 sm:gap-4 text-[#f4efe6] relative overflow-hidden my-auto max-h-[95vh] overflow-y-auto">
-        {/* Top Bar: Encounter Label + Save + Close Button */}
+      <div
+        data-battle-card="true"
+        className="retro-panel rounded-2xl max-w-2xl w-full p-3 sm:p-6 flex flex-col gap-3 sm:gap-4 text-[#f4efe6] relative overflow-hidden my-auto max-h-[95vh] overflow-y-auto"
+      >
+        {/* Top Bar: Encounter Label + Ask LangMind + Save + Close Button */}
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 flex-wrap">
             <span className="pixel-font text-[10px] font-black tracking-wider text-[#9a93ad] uppercase inline-flex items-center gap-1.5">
@@ -854,7 +861,28 @@ export function BattleOverlay({
               </span>
             )}
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                if (isDockOpen) {
+                  closeGlobalLangMindDock();
+                } else {
+                  openGlobalLangMindDock();
+                }
+              }}
+              className="px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold border border-[#9b5de5]/80 bg-[#1e1538] text-[#e9d5ff] hover:border-[#f6c945] hover:bg-[#2a1d4d] transition cursor-pointer flex items-center gap-1 shrink-0"
+              title={
+                isDockOpen
+                  ? t("ซ่อนผู้ช่วย LangMind", "Hide LangMind")
+                  : t("เปิดผู้ช่วย LangMind ถามใบ้โค้ด", "Ask LangMind AI for a Socratic hint")
+              }
+            >
+              <Icon name="sparkles" size={12} className="text-[#f6c945] shrink-0" />
+              <span className="whitespace-nowrap">
+                {isDockOpen ? t("ซ่อน LangMind", "Hide LangMind") : t("ถาม LangMind", "Ask LangMind")}
+              </span>
+            </button>
             {onSaveGame && (
               <button
                 type="button"
