@@ -415,7 +415,11 @@ export async function runStudentProfileTool(input: {
         (s) => s.nickname.toLowerCase() === nickname.toLowerCase()
       ) || INITIAL_STUDENTS[0];
     nickname = input.nickname?.trim() || seededStudent.nickname;
-    scores = normalizeCellScoresMap(DEMO_BASELINE_CELL_SCORES);
+    scores = normalizeCellScoresMap(
+      seededStudent.id.startsWith("stu-demo-")
+        ? seededStudent.cellScores
+        : DEMO_BASELINE_CELL_SCORES
+    );
     source = "demo-fallback";
   }
 

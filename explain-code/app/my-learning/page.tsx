@@ -33,6 +33,7 @@ import {
   BLOCK_MODEL_CELLS,
   BlockCellId,
   DEMO_BASELINE_CELL_SCORES,
+  INITIAL_STUDENTS,
 } from "../lib/curriculum";
 import {
   DailyQuestState,
@@ -121,7 +122,17 @@ export default function MyLearningPage() {
         // ignore storage errors
       }
       if (!foundNonZeroLocal) {
-        setCellScores({ ...DEMO_BASELINE_CELL_SCORES });
+        const matchedSeeded = INITIAL_STUDENTS.find(
+          (s) =>
+            s.id === current.userId ||
+            (current.displayName &&
+              s.nickname.toLowerCase() === current.displayName.toLowerCase())
+        );
+        if (matchedSeeded && matchedSeeded.id.startsWith("stu-demo-")) {
+          setCellScores({ ...EMPTY_CELL_SCORES, ...matchedSeeded.cellScores });
+        } else {
+          setCellScores({ ...DEMO_BASELINE_CELL_SCORES });
+        }
       }
     };
 
