@@ -114,8 +114,8 @@ export default function DungeonCreditsPage() {
             <code className="text-[#ffe27a]">app/icon.png</code>,{" "}
             <code className="text-[#ffe27a]">app/apple-icon.png</code>
             {t(
-              ") สร้างและปรับแต่งด้วย Generative AI ร่วมกับสคริปต์จัดสัดส่วนภาพตามกติกาข้อ 2.2 (หน้า 4) โดยสามารถดูรายละเอียดคำสั่ง Prompt ปัญหาที่พบ และวิธีปรับปรุงแก้ไขทั้งหมดได้ที่หน้า ",
-              ") were generated and refined using Generative AI with an aspect-preserving script per Rule 2.2 (p. 4). View all prompts, issues, and refinements on the "
+              ") สร้างและปรับแต่งด้วย Generative AI ร่วมกับสคริปต์จัดสัดส่วนภาพ โดยสามารถดูรายละเอียดคำสั่ง Prompt ปัญหาที่พบ และวิธีปรับปรุงแก้ไขทั้งหมดได้ที่หน้า ",
+              ") were generated and refined using Generative AI with an aspect-preserving script. View all prompts, issues, and refinements on the "
             )}
             <Link href="/ai-log" className="text-[#ffe27a] font-bold underline">
               {t("บันทึกการใช้ AI (AI Usage Log)", "AI Usage Log")}

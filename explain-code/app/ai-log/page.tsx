@@ -33,12 +33,12 @@ export default function AiUsageLogPage() {
   const handleCopyFullReport = async () => {
     const lines: string[] = [
       t(
-        "บันทึกการใช้ AI (AI Usage Log) — โครงการ CODE COOL (ExplainCode)",
-        "AI Usage Log — CODE COOL (ExplainCode)"
+        "บันทึกการใช้ AI (AI Usage Log) — โครงการ CODE COOL × LangMind",
+        "AI Usage Log — CODE COOL × LangMind"
       ),
       t(
-        "การแข่งขัน Vibe Coding 2026: Innovating Classrooms for a Sustainable Future",
-        "Vibe Coding 2026 Competition: Innovating Classrooms for a Sustainable Future"
+        "LangMind Use Case Challenge 2026: จากไอเดียสู่ AI Agent สร้างสรรค์นวัตกรรม พร้อมใช้งานได้จริง",
+        "LangMind Use Case Challenge 2026: From Idea to Practical Creative AI Agent"
       ),
       "==================================================================",
       "",
@@ -85,21 +85,21 @@ export default function AiUsageLogPage() {
                 <Icon name="clipboard" className="h-3.5 w-3.5 text-[#f6c945]" />
                 <span>
                   {t(
-                    "เอกสารส่งมอบรายการที่ 4 · บันทึกการใช้ AI (AI Usage Log)",
-                    "Deliverable 4 · AI Usage Log"
+                    "บันทึกความโปร่งใสการใช้ AI · AI Usage Log",
+                    "AI Transparency · AI Usage Log"
                   )}
                 </span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#f4efe6]">
                 {t(
-                  "บันทึกการใช้ AI พัฒนาโปรเจกต์ “CODE COOL”",
-                  'AI Usage Log for "CODE COOL"'
+                  "บันทึกการใช้ AI พัฒนาโปรเจกต์ “CODE COOL × LangMind”",
+                  'AI Usage Log for "CODE COOL × LangMind"'
                 )}
               </h1>
               <p className="text-sm text-[#9a93ad] leading-relaxed">
                 {t(
-                  "รวบรวมคำสั่ง (Prompt) ที่ใช้จริงในการพัฒนาระบบและสร้างภาพประกอบ/ไอคอน พร้อมระบุเครื่องมือ AI ที่ใช้ ปัญหาที่พบจากผลลัพธ์ของ AI วิธีการปรับปรุงแก้ไขของทีม และคำอธิบายโครงสร้างการทำงานของโค้ดตามกติกาการแข่งขัน Vibe Coding 2026 (หน้า 4–5)",
-                  "Documents actual prompts used to build the system and generate visual assets/icons, along with AI tools used, issues encountered, team refinements, and code structure explanations per Vibe Coding 2026 competition rules (pages 4–5)."
+                  "รวบรวมคำสั่ง (Prompt) ที่ใช้จริงในการพัฒนาระบบและสร้างภาพประกอบ/ไอคอน พร้อมระบุเครื่องมือ AI ที่ใช้ ปัญหาที่พบจากผลลัพธ์ของ AI วิธีการปรับปรุงแก้ไขของทีม และคำอธิบายโครงสร้างการทำงานของโค้ดอย่างโปร่งใส",
+                  "Documents actual prompts used to build the system and generate visual assets/icons, along with AI tools used, issues encountered, team refinements, and code structure explanations."
                 )}
               </p>
             </div>
@@ -202,8 +202,8 @@ export default function AiUsageLogPage() {
                 </div>
                 <div className="text-[11px] text-[#c4bdd6] mt-0.5">
                   {t(
-                    "ตามกติกาข้อ 2.2 หน้า 4 + สไปรต์โค้ด CC0",
-                    "Per Rule 2.2 (p.4) + CC0 code-drawn sprites"
+                    "โลโก้ Generative AI + สไปรต์โค้ด CC0",
+                    "Generative AI logo + CC0 code-drawn sprites"
                   )}
                 </div>
               </div>
@@ -329,8 +329,8 @@ export default function AiUsageLogPage() {
                   <div className="min-w-0 flex-1 text-xs text-[#c4bdd6] space-y-1">
                     <div className="font-extrabold text-[#ffe27a]">
                       {t(
-                        "บันทึกการใช้ Generative AI สร้างภาพประกอบและไอคอนตามกติกาข้อ 2.2 (หน้า 4)",
-                        "Generative AI visual assets & icon log per competition rule 2.2 (p. 4)"
+                        "บันทึกการใช้ Generative AI สร้างภาพประกอบและไอคอนอย่างโปร่งใส",
+                        "Generative AI visual assets & icon transparency log"
                       )}
                     </div>
                     <p className="break-words">

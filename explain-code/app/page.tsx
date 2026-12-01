@@ -2621,7 +2621,7 @@ export default function ExplainCodeApp() {
                 </h2>
                 <p className="text-[14px] text-[#9a93ad]">
                   {t(
-                    "แสดงรายการ Prompt ที่ใช้จริง เครื่องมือ AI ปัญหาที่พบ วิธีที่ทีมปรับปรุงแก้ไข และคำอธิบายโครงสร้างโค้ดตามกติกาการแข่งขันหน้า 4–5",
+                    "แสดงรายการ Prompt ที่ใช้จริง เครื่องมือ AI ปัญหาที่พบ วิธีที่ทีมปรับปรุงแก้ไข และคำอธิบายโครงสร้างโค้ด",
                     "Shows actual prompts used, AI tools, issues found, team fixes, and code structure explanations."
                   )}
                 </p>

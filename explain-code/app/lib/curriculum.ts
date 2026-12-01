@@ -1647,7 +1647,7 @@ export interface ClassroomRecord {
 export const INITIAL_CLASSROOMS: ClassroomRecord[] = [
   {
     roomCode: "VIBE26",
-    roomName: "ห้องเรียนเปิด Vibe Coding 2026 (สาธิตการแข่งขัน)",
+    roomName: "ห้องเรียนเปิด CODE COOL × LangMind (สาธิตการแข่งขัน)",
     teacherUsername: "ครูสมชาย",
     pinnedReviewTopicId: 7,
     pinnedReviewNote: "ยินดีต้อนรับสู่ห้องเรียนเปิด! เริ่มฝึกแกะรอยโค้ดและปราบบอสจับบั๊ก AI ได้ทันที",
@@ -2135,7 +2135,7 @@ export interface PdpaValidationResult {
 
 /**
  * ตรวจสอบว่าชื่อเล่นสมมติหรือชื่อผู้ใช้มีข้อมูลส่วนบุคคลที่ระบุตัวตนได้จริง (PII) หรือไม่
- * ตามกติกาการแข่งขัน Vibe Coding 2026 หน้า 4 ข้อ 2.3 (PDPA พ.ศ. 2562)
+ * ตามมาตรฐานการคุ้มครองข้อมูลส่วนบุคคล (PDPA พ.ศ. 2562)
  */
 export function validatePdpaIdentifier(raw: string): PdpaValidationResult {
   const clean = (raw || "").trim();
